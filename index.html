@@ -1,46 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Happy Birthday Sanvy 🎉</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #ff9a9e, #fad0c4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-            color: white;
-        }
-        .card {
-            background: rgba(0,0,0,0.4);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.3);
-        }
-        h1 {
-            font-size: 40px;
-        }
-        p {
-            font-size: 20px;
-            margin-top: 15px;
-        }
-        .from {
-            margin-top: 30px;
-            font-size: 18px;
-            font-style: italic;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanvy 🎉</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #ff6ec4, #7873f5, #4facfe, #43e97b);
+    background-size: 800% 800%;
+    animation: gradientBG 12s ease infinite;
+    overflow: hidden;
+}
+
+/* Background animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Glass Card */
+.card {
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.typing {
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 4s steps(30), blink 0.5s infinite;
+}
+
+@keyframes typing {
+    from {width: 0;}
+    to {width: 100%;}
+}
+
+@keyframes blink {
+    50% {border-color: transparent;}
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(to right, #ff6ec4, #7873f5);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh) scale(0);}
+    100% {transform: translateY(-10vh) scale(1.5);}
+}
+</style>
 </head>
+
 <body>
-    <div class="card">
-        <h1>🎂 Happy Birthday Sanvy 🎉</h1>
-        <p>Wishing you the happiest birthday!</p>
-        <p>May all your dreams come true this year 💫</p>
-        <div class="from">— From Shreejit 💖</div>
+
+<div class="card">
+    <h1>🎂 Happy Birthday Sanvy 🎉</h1>
+    <p class="typing">Wishing you happiness, success & love 💖</p>
+
+    <button onclick="showMessage()">Tap for Surprise 💝</button>
+
+    <div id="msg" class="hidden">
+        🌟 May this year fulfill all your dreams 🌟 <br><br>
+        — From Shreejit 💫
     </div>
+</div>
+
+<!-- Music -->
+<audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Show message
+function showMessage() {
+    document.getElementById("msg").style.display = "block";
+    createHearts();
+}
+
+// Floating hearts generator
+function createHearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+</script>
+
 </body>
 </html>
